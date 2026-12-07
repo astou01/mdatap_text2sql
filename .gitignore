@@ -1,0 +1,11 @@
+# Environnement Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Fichiers de secrets et configurations locales
+.env
+.dlt/secrets.toml
+profiles.yml
+*.bak
