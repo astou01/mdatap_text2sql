@@ -24,7 +24,7 @@ GRANT ALL PRIVILEGES ON ALL SCHEMAS IN DATABASE WWI_DB TO ROLE WWI_ROLE;
 
 -- 4. (Optionnel) Création d'un utilisateur dédié pour l'ingestion / dbt
 CREATE USER IF NOT EXISTS DLT_USER 
-    PASSWORD = 'VotreMotDePasseSecurise123!' 
+    PASSWORD = 'WwiDltPassword2026!' 
     DEFAULT_ROLE = WWI_ROLE 
     DEFAULT_WAREHOUSE = WWI_WH;
 
