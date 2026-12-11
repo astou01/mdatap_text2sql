@@ -9,3 +9,6 @@ __pycache__/
 .dlt/secrets.toml
 profiles.yml
 *.bak
+logs/
+target/
+dbt_packages/

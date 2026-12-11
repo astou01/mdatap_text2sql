@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: wwi_bronze
+    database: WWI_DB
+    schema: BRONZE
+    tables:
+      - name: orders
+      - name: order_lines
+      - name: customers
+      - name: customer_categories
+      - name: stock_items

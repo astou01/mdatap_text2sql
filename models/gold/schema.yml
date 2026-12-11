@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: dim_customers
+    description: "Dimension des clients Wide World Importers avec leur catégorie commerciale."
+    columns:
+      - name: customer_id
+        description: "Identifiant unique du client"
+        tests:
+          - unique
+          - not_null
+      - name: customer_name
+        description: "Nom complet du client"
+      - name: customer_category
+        description: "Segment ou catégorie du client (ex. Supermarket, Novelty Shop)"
+
+  - name: dim_products
+    description: "Catalogue des produits vendus avec prix catalogue et marge potentielle."
+    columns:
+      - name: product_id
+        description: "Identifiant unique du produit"
+        tests:
+          - unique
+          - not_null
+      - name: product_name
+        description: "Libellé du produit"
+      - name: brand
+        description: "Marque du produit"
+
+  - name: fct_sales
+    description: "Table de faits des lignes de ventes avec montants HT (net_amount) et TTC (gross_amount)."
+    columns:
+      - name: sale_id
+        description: "Identifiant unique de la ligne de vente"
+        tests:
+          - unique
+          - not_null
+      - name: customer_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_customers')
+              field: customer_id
+      - name: product_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_products')
+              field: product_id
